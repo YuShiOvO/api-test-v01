@@ -1,0 +1,7 @@
+[
+  {"name": "存在的id","id": "{user_id}", "expect":200,"check_name": true,"no_password": true},
+  {"name": "不存在的id","id": "99999999", "expect":404},
+  {"name": "非数字的id","id": "abc", "expect":422},
+  {"name": "id为0","id": "0", "expect":422},
+  {"name": "id为负","id": "-1", "expect":422}
+]
