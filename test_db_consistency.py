@@ -5,21 +5,10 @@ import pytest
 import requests
 
 
-@pytest.fixture(scope="session")
-def base_url():
-    return "http://127.0.0.1:8000"
-@pytest.fixture()
-def db():
-    conn = pymysql.connect(
-        host="127.0.0.1",
-        user="root",
-        password="8888",
-        database="test_db",
-        charset="utf8",
-        autocommit=True,
-    )
-    yield conn
-    conn.close()
+# @pytest.fixture(scope="session")
+# def base_url():
+#     return "http://127.0.0.1:8000"
+
 
 def _count_user(db,name:str)->str:
     with db.cursor() as cur:
