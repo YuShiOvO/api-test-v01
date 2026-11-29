@@ -1,6 +1,0 @@
-[
-  {"name": "正常注册","body": {"name": "test_register","age": 20,"password": "123456"},"expect": 201, "unique":true},
-  {"name": "重复注册","body": {"name": "test_register","age": 20,"password": "123456"},"expect": 409},
-  {"name": "非法输入","body": {"name": "test_register1","age": "abc","password": "123456"},"expect": 422},
-  {"name": "缺字段","body": {"age": "abc","password": "123456"},"expect": 422}
-]

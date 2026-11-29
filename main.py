@@ -57,21 +57,5 @@ def get_user(user_id: int=Path(gt=0)):
             return {"id":row[0],"name":row[1],"age":row[2]}
     finally:
         conn.close()
-#@app.post("/users")
-# def create_users(user: User):
-#     global nxet_id
-#     record = {"id":nxet_id,**user.model_dump()}
-#     users.append(record)
-#     nxet_id+=1
-#     return { "ok":True,"user":record,"count":len(users)}
-#  @app.get("/users")
-# def list_users():
-#     return users
-#
-# @app.get("/users/{user_id}")
-# def get_user(user_id: int):
-#     for u in users:
-#         if u["id"] == user_id:
-#             return u
-#     raise HTTPException(status_code=404,detail="User not found")
+
 
