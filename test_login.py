@@ -18,5 +18,5 @@ def test_login(base_url,case,cilent,login_user):
     body = dict(case["body"])
     if "{login_user}" in body.get("name",""):
         body["name"] = body["name"].replace("{login_user}",login_user)
-    resp = requests.post(f"{base_url}/login",json=body)
+    resp = cilent.post(f"{base_url}/login",json=body)
     assert resp.status_code == case["expect"]

@@ -13,5 +13,5 @@ def test_register(base_url,cilent,case):
         body["name"] = f"{body['name']}_{int(time.time())*1000}"
     if case.get("repeat"):
         cilent.post(f"{base_url}/register",json=body)
-    resp = requests.post(f"{base_url}/register",json=body)
+    resp = cilent.post(f"{base_url}/register",json=body)
     assert resp.status_code == case["expect"]
