@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/users/{{user_id}}"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"状态码200\", () => pm.response.to.have.status(200));\r
+
+      const data= pm.response.json();\r
+
+      pm.test(\"没有password字段\",()=>pm.expect(data).to.not.have.property(\"password\"));\r
+
+      pm.test(\"id正确\",function(){\r
+
+      \    const expectId=Number(pm.collectionVariables.get(\"user_id\"));\r
+
+      \    pm.expect(data.id).to.equal(expectId);\r
+
+      })\r\n"
+    language: text/javascript
+order: 3000

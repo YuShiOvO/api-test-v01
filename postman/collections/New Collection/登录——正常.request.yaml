@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: json
+  content: '{"name":"pm_test6","password":"123456"}'
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"状态码200\", () => pm.response.to.have.status(200));\r
+
+      const data= pm.response.json();\r
+
+      pm.test(\"有token\",()=>pm.expect(data.token).to.be.a(\"string\"));\r
+
+      pm.collectionVariables.set(\"token\",data.token) "
+    language: text/javascript
+order: 2000
