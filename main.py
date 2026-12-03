@@ -9,7 +9,7 @@ app= FastAPI()
 class RegisterIn(BaseModel):
     name: str = Field(min_length=1,max_length=50,description="User's name")
     age: int = Field(ge=0,le=100,description="User's age")
-    password: str = Field(min_length=6,max_length=20,description="User's password")
+    password: str = Field(min_length=6,max_length=20,description="User")
 
 def hash_password(password: str)->str:
     return hashlib.sha256(password.encode()).hexdigest()
@@ -45,6 +45,21 @@ def login_user(data: LoginIn):
 
     finally:
         conn.close()
+
+@app.post("/delete")
+def delete_user():
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM users WHERE id = %s",(data.user_id,))
+            if not cur.fetchone():
+                raise HTTPException(status_code=404, detail="User not found or Password is incorrect")
+            cur.execute("DELETE FROM users WHERE id = %s",(data.user_id,))
+            conn.commit()
+    finally:
+        conn.close()
+
+
 @app.get("/users/{user_id}")
 def get_user(user_id: int=Path(gt=0)):
     conn = get_conn()
@@ -57,5 +72,6 @@ def get_user(user_id: int=Path(gt=0)):
             return {"id":row[0],"name":row[1],"age":row[2]}
     finally:
         conn.close()
+
 
 
