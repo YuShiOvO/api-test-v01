@@ -8,7 +8,7 @@ from db import get_conn
 def base_url():
     return "http://127.0.0.1:8000"
 @pytest.fixture(scope="session")
-def cilent():
+def client():
     s = requests.Session()
     yield s
     s.close()
