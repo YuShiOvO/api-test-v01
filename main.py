@@ -46,22 +46,22 @@ def login_user(data: LoginIn):
     finally:
         conn.close()
 
-@app.post("/delete")
-def delete_user():
+@app.delete("/users/{user_id}",status_code=204)
+def delete_user(user_id: int = Path(gt=0)):
     conn = get_conn()
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT * FROM users WHERE id = %s",(data.user_id,))
+            cur.execute("SELECT * FROM users WHERE id = %s",(user_id,))
             if not cur.fetchone():
                 raise HTTPException(status_code=404, detail="User not found or Password is incorrect")
-            cur.execute("DELETE FROM users WHERE id = %s",(data.user_id,))
+            cur.execute("DELETE FROM users WHERE id = %s",(user_id,))
             conn.commit()
     finally:
         conn.close()
 
 
 @app.get("/users/{user_id}")
-def get_user(user_id: int=Path(gt=0)):
+def get_user(user_id: int = Path(gt=0)):
     conn = get_conn()
     try:
         with conn.cursor() as cur:
