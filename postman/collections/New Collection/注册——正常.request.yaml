@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/register"
+method: POST
+body:
+  type: json
+  content: '{"name":"{{regName}}","age":20,"password":"123456"}'
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"状态码201\", function () {pm.response.to.have.status(201);})\r
+
+      pm.test(\"返回值有OK且有use_id\", function () { \r
+
+      \    const data= pm.response.json()\r
+
+      \    pm.expect(data.ok).to.eql(true)\r
+
+      \    pm.expect(data).to.have.property(\"user_id\");\r
+
+      \    })\r
+
+      pm.collectionVariables.set(\"user_id\", pm.response.json().user_id)"
+    language: text/javascript
+  - type: beforeRequest
+    code: "const uniqueName = \"pm_\"+Date.now()\r
+
+      pm.collectionVariables.set(\"regName\",uniqueName)"
+    language: text/javascript
+order: 1000
