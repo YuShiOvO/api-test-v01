@@ -17,6 +17,5 @@ def created_user(base_url,client):
 @pytest.mark.parametrize("case",CASES,ids=[x["name"] for x in CASES])
 def test_get_user(base_url, created_user,case,client):
     path_id = str(case["id"].replace("{user_id}",str(created_user["id"])))
-
     resp = client.get(f"{base_url}/users/{path_id}")
     assert resp.status_code == case["expect"]
