@@ -1,4 +1,4 @@
-**# API 自动化测试项目
+# API 自动化测试项目 
 
 基于 FastAPI + MySQL 的用户接口测试项目：pytest + requests 做接口自动化，
 YAML 数据驱动，Allure 出报告，GitHub Actions 做持续集成。
