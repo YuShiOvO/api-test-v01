@@ -3,9 +3,9 @@ import time
 import requests
 import json
 import pytest
-
-with open("login_cases.json","r") as f:
-    CASES = json.load(f)
+# from loaders import load_cases
+#
+# CASES = load_cases("login_cases.yaml")
 
 @pytest.fixture(scope="session")
 def login_user(base_url,client):
@@ -13,7 +13,7 @@ def login_user(base_url,client):
     resp = client.post(f"{base_url}/register",json={"name":name,"age":22,"password":"123456"})
     assert resp.status_code == 201,resp.text
     return name
-@pytest.mark.parametrize("case",CASES,ids=[x['name'] for x in CASES])
+# @pytest.mark.parametrize("case",CASES,ids=[x['name'] for x in CASES])
 def test_login(base_url,case,client,login_user):
     body = dict(case["body"])
     if "{login_user}" in body.get("name",""):

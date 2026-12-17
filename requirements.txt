@@ -6,3 +6,4 @@ pytest
 allure-pytest
 httpx
 pytest-html
+pyyaml
